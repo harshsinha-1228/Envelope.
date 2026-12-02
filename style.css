@@ -1,62 +1,104 @@
-body {
-    background-color: pink;
-    text-align: center;
-    font-family: Arial, sans-serif;
-    padding-top: 50px;
+*{
+    box-sizing:border-box;
 }
 
-h1 {
-    color: darkred;
-}
-
-button {
-    background-color: red;
-    color: white;
-    border: none;
-    padding: 12px 20px;
-    border-radius: 10px;
-    cursor: pointer;
-}
-
-#letter {
-    background-color: white;
-    width: 60%;
-    margin: 20px auto;
-    padding: 20px;
-    border-radius: 15px;
-}
-#envelope{
-    font-size:100px;
-    cursor:pointer;
-    margin-top:30px;
-}
-
-#envelope{
-    width:250px;
-    height:150px;
-    background:#ff5c8a;
-    margin:30px auto;
-    border-radius:10px;
-    cursor:pointer;
+body{
+    margin:0;
+    background:linear-gradient(135deg,#ffd6e7,#fff0f5);
+    font-family:Arial,sans-serif;
 
     display:flex;
     justify-content:center;
     align-items:center;
 
-    color:white;
-    font-size:24px;
-    font-weight:bold;
+    min-height:100vh;
 
-    transition:0.3s;
+    padding:20px;
 }
-#envelope:hover{
+
+.container{
+    width:100%;
+    max-width:400px;
+}
+
+.page{
+    display:none;
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:25px;
+
+    text-align:center;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.12);
+
+    animation:fade .5s ease;
+}
+
+.active{
+    display:block;
+}
+
+h1{
+    color:#ff4d88;
+}
+
+p{
+    font-size:18px;
+    line-height:1.6;
+    color:#444;
+}
+
+button{
+
+    margin:10px;
+
+    padding:12px 20px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#ff4d88;
+
+    color:white;
+
+    font-size:16px;
+
+    cursor:pointer;
+}
+
+button:hover{
     transform:scale(1.05);
 }
-#letter{
-    background:white;
-    width:60%;
-    margin:20px auto;
-    padding:20px;
-    border-radius:15px;
-    display:none;
+
+@keyframes fade{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media(max-width:480px){
+
+    .page{
+        padding:25px;
+    }
+
+    p{
+        font-size:16px;
+    }
+
+    button{
+        width:100%;
+        margin-top:12px;
+    }
 }
