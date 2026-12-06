@@ -1,22 +1,307 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fun Surprise ❤️</title>
+
+    <meta name="theme-color" content="#fff0f6">
+
+    <title>A Little Surprise For You ❤️</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <div class="container">
-        <div class="card" id="content"></div>
+    <!-- Floating background decorations -->
+    <div class="decorations" aria-hidden="true">
+        <span>♡</span>
+        <span>✦</span>
+        <span>♥</span>
+        <span>✧</span>
+        <span>♡</span>
+        <span>✦</span>
+        <span>♥</span>
+        <span>✧</span>
+        <span>♡</span>
+        <span>✦</span>
     </div>
 
+
+    <!-- MAIN PAGE -->
+    <main class="container">
+
+        <!-- PAGE 1: LANDING PAGE -->
+        <section id="landingPage" class="page">
+
+            <div class="top-label">
+                ✿ A LITTLE SURPRISE FOR YOU ✿
+            </div>
+
+            <h1>
+                Heyyy Meow! <span>🐱💕</span>
+            </h1>
+
+            <p class="subtitle">
+                Someone has a little surprise for you...
+            </p>
+
+            <p class="little-text">
+                A tiny gift, just to make you smile. ♡
+            </p>
+
+            <!-- Animated gift -->
+            <div class="gift-area">
+
+                <p class="gift-instruction">
+                    Psst... something is waiting for you!
+                </p>
+
+                <button
+                    id="giftButton"
+                    class="gift-button"
+                    aria-label="Open your gift"
+                >
+
+                    <div class="gift" id="gift">
+
+                        <div class="gift-lid">
+                            <div class="lid-ribbon"></div>
+
+                            <div class="bow">
+                                <div class="bow-left"></div>
+                                <div class="bow-right"></div>
+                                <div class="bow-center"></div>
+                            </div>
+                        </div>
+
+                        <div class="gift-body">
+                            <div class="gift-ribbon"></div>
+                            <div class="gift-horizontal"></div>
+                        </div>
+
+                    </div>
+
+                </button>
+
+                <p class="click-hint" id="clickHint">
+                    ☝️ Tap the gift to open it!
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- PAGE 2: FIRST MESSAGE -->
+        <section id="messagePage" class="page hidden">
+
+            <div class="message-card">
+
+                <div class="card-emoji">💌</div>
+
+                <p class="small-label">
+                    A LITTLE MESSAGE FOR YOU
+                </p>
+
+                <h2>
+                    Meowww! Finally, you opened it! 🥹💗
+                </h2>
+
+                <p class="message-text">
+                    I know tomorrow is your exam, and I just
+                    wanted to make you smile before your big day.
+                </p>
+
+                <p class="message-text">
+                    First of all, good night! Sleep peacefully,
+                    don't stay awake overthinking, and do your
+                    exam well tomorrow.
+                </p>
+
+                <div class="teasing-message">
+                    And hey... don't you dare make that exam
+                    more important than me. 😂😭
+                </div>
+
+                <div class="card-decoration">
+                    ♡ &nbsp; ♡ &nbsp; ♡
+                </div>
+
+                <button id="startComedy" class="primary-button">
+                    Tap for Another Surprise! 🎀
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- PAGE 3: COMEDY SECTION -->
+        <section id="comedyPage" class="page hidden">
+
+            <div class="message-card comedy-card">
+
+                <div class="card-emoji" id="jokeEmoji">
+                    😂
+                </div>
+
+                <p class="small-label">
+                    MEOW'S SPECIAL COMEDY SHOW
+                </p>
+
+                <h2 id="jokeText" aria-live="polite">
+                    Meow, if overthinking was an exam,
+                    you'd already have a gold medal.
+                </h2>
+
+                <div class="joke-counter" id="jokeCounter">
+                    Surprise 1 of 7
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+                <button id="nextJoke" class="primary-button">
+                    Next Surprise! 👉
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- PAGE 4: FINAL TRANSITION -->
+        <section id="transitionPage" class="page hidden">
+
+            <div class="message-card">
+
+                <div class="card-emoji">🥹💗</div>
+
+                <p class="small-label">
+                    THAT'S ENOUGH COMEDY!
+                </p>
+
+                <h2>
+                    Okay, Meow! Enough comedy. 😂
+                </h2>
+
+                <p class="message-text">
+                    Now let's go to the final surprise! ❤️
+                </p>
+
+                <div class="card-decoration">
+                    ✨ ♡ ✨
+                </div>
+
+                <button id="finalPageButton" class="primary-button">
+                    Go to the Final Surprise! ❤️
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- PAGE 5: FINAL GOOD LUCK MESSAGE -->
+        <section id="finalPage" class="page hidden">
+
+            <div class="message-card final-card">
+
+                <div class="final-heart">
+                    ❤️
+                </div>
+
+                <p class="small-label">
+                    ONE LAST THING...
+                </p>
+
+                <h2 class="final-heading">
+                    ALL THE BEST, MEOW!
+                </h2>
+
+                <p class="final-subtitle">
+                    You've got this! 🌷
+                </p>
+
+                <div class="final-message">
+                    Don't overthink, don't stress,
+                    just give your best.
+
+                    <br><br>
+
+                    Whatever happens, Happens! so don't stress too much.
+
+                    <br><br>
+
+                    Just go there, give it your best shot,
+                    and make yourself proud.
+                </div>
+
+                <div class="card-decoration">
+                    ❤️ &nbsp; 🐱 &nbsp; ❤️
+                </div>
+
+                <div class="final-divider"></div>
+
+                <h3 class="exam-question">
+                    And one more thing... 👀
+                </h3>
+
+                <h2 class="exam-heading">
+                    How was your exam, Meow? 🥺
+                </h2>
+
+                <p class="message-text">
+                    I want to hear everything!
+                </p>
+
+                <button id="replyButton" class="primary-button">
+                    Tell me how it went! 💌
+                </button>
+
+                <!-- Response interaction -->
+                <div id="replyArea" class="reply-area hidden">
+
+                    <p>
+                        Sooo, how did it go, Meow? 🐱
+                    </p>
+
+                    <textarea
+                        id="examReply"
+                        placeholder="Tell me everything..."
+                        rows="4"
+                    ></textarea>
+
+                    <button id="copyReply" class="secondary-button">
+                        Copy My Reply 💗
+                    </button>
+
+                    <p id="copyStatus" class="copy-status" aria-live="polite"></p>
+
+                </div>
+
+<h2 class="exam-heading">
+    So, Meow... tell me, how did your exam go? 🥺❤️
+</h2>
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            Sending you lots of luck, Meow! ✨
+        </footer>
+
+    </main>
+
+
+    <!-- JavaScript -->
     <script src="script.js"></script>
 
 </body>
-
 </html>
