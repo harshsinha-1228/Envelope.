@@ -1,299 +1,80 @@
 
-/* =========================================
-   1. GET HTML ELEMENTS
-========================================= */
+const screens = document.querySelectorAll(".screen");
 
-// Website pages
-const landingPage = document.getElementById("landingPage");
-const messagePage = document.getElementById("messagePage");
-const comedyPage = document.getElementById("comedyPage");
-const transitionPage = document.getElementById("transitionPage");
-const finalPage = document.getElementById("finalPage");
-
-// Gift elements
-const giftButton = document.getElementById("giftButton");
-const gift = document.getElementById("gift");
-const clickHint = document.getElementById("clickHint");
-
-// Message buttons
-const startComedy = document.getElementById("startComedy");
-const nextJoke = document.getElementById("nextJoke");
-const finalPageButton = document.getElementById("finalPageButton");
-
-// Comedy elements
-const jokeEmoji = document.getElementById("jokeEmoji");
-const jokeText = document.getElementById("jokeText");
-const jokeCounter = document.getElementById("jokeCounter");
-const progressFill = document.getElementById("progressFill");
-
-// Final interaction elements
-const replyButton = document.getElementById("replyButton");
-const replyArea = document.getElementById("replyArea");
-const examReply = document.getElementById("examReply");
-const copyReply = document.getElementById("copyReply");
-const copyStatus = document.getElementById("copyStatus");
-
-
-/* =========================================
-   2. COMEDY MESSAGES
-========================================= */
-
-// These messages appear one by one in this order.
-
-const jokes = [
-    {
-        emoji: "😂",
-        text: "Meow, if overthinking was an exam, you'd already have a gold medal."
-    },
-
-    {
-        emoji: "😭",
-        text: "I hope your question paper is easier than understanding your mood."
-    },
-
-
-    {
-        emoji: "🤨",
-        text: "Dear examiner, please give my Meow easy questions. Thank you. Regards, a concerned person."
-    },
-
-    {
-        emoji: "💀",
-        text: "Your brain tomorrow: 404 — Stress Not Found."
-    },
-
-    {
-        emoji: "😤",
-        text: "Meow, don't fight with the question paper. Just answer it peacefully."
-    },
-
-    {
-        emoji: "🤣",
-        text: "If the answer isn't coming, just stare at the question confidently. Maybe it'll get scared because many people say you're daravni. 😂😭"
-    }
-];
-
-
-/* =========================================
-   3. VARIABLES
-========================================= */
-
-let giftOpened = false;
-let currentJoke = 0;
-
-
-/* =========================================
-   4. PAGE NAVIGATION FUNCTION
-========================================= */
-
-// This function hides every page and shows
-// only the page selected by the user.
-
-function showPage(selectedPage) {
-
-    const allPages = [
-        landingPage,
-        messagePage,
-        comedyPage,
-        transitionPage,
-        finalPage
-    ];
-
-    allPages.forEach(function(page) {
-        page.classList.add("hidden");
+function showScreen(screenNumber) {
+    screens.forEach(screen => {
+        screen.classList.remove("active");
     });
 
-    selectedPage.classList.remove("hidden");
+    document.getElementById("screen" + screenNumber)
+        .classList.add("active");
 
-    // Start the new page from the top.
     window.scrollTo({
         top: 0,
         behavior: "smooth"
     });
 }
 
-
-/* =========================================
-   5. OPEN THE GIFT
-========================================= */
-
-giftButton.addEventListener("click", function() {
-
-    // Prevent opening the gift more than once.
-    if (giftOpened) {
-        return;
-    }
-
-    giftOpened = true;
-
-    // Play the gift opening animation.
-    gift.classList.add("opened");
-
-    // Hide the clicking instruction.
-    clickHint.style.display = "none";
-
-    // Change the gift button appearance.
-    giftButton.style.cursor = "default";
-
-    // Open the next page after the animation.
-    setTimeout(function() {
-
-        showPage(messagePage);
-
-    }, 900);
-
+// Screen 1 → Screen 2
+document.getElementById("knockButton").addEventListener("click", () => {
+    showScreen(2);
 });
 
-
-/* =========================================
-   6. START THE COMEDY SECTION
-========================================= */
-
-startComedy.addEventListener("click", function() {
-
-    // Start from the first joke.
-    currentJoke = 0;
-
-    showJoke();
-
-    showPage(comedyPage);
-
+// Screen 2 → Screen 3
+document.getElementById("youButton").addEventListener("click", () => {
+    showScreen(3);
 });
 
+// Screen 3 → Screen 4
+document.getElementById("sorryButton").addEventListener("click", () => {
+    showScreen(4);
+});
 
-/* =========================================
-   7. DISPLAY THE CURRENT JOKE
-========================================= */
+// Screen 4 → Screen 5
+document.getElementById("yesButton").addEventListener("click", () => {
+    showScreen(5);
+});
 
-function showJoke() {
+// Screen 5 → Screen 6
+document.getElementById("understoodButton").addEventListener("click", () => {
+    showScreen(6);
+});
 
-    const joke = jokes[currentJoke];
+// The OKAY NOT button runs away
+const noButton = document.getElementById("noButton");
+const choiceArea = document.getElementById("choiceArea");
 
-    // Display the emoji and message.
-    jokeEmoji.textContent = joke.emoji;
-    jokeText.textContent = joke.text;
+function moveNoButton() {
+    const areaWidth = choiceArea.clientWidth;
+    const areaHeight = choiceArea.clientHeight;
 
-    // Display the message number.
-    jokeCounter.textContent =
-        "Surprise " + (currentJoke + 1) + " of " + jokes.length;
+    const buttonWidth = noButton.offsetWidth;
+    const buttonHeight = noButton.offsetHeight;
 
-    // Update the progress bar.
-    const progress = ((currentJoke + 1) / jokes.length) * 100;
+    const maxX = Math.max(0, areaWidth - buttonWidth);
+    const maxY = Math.max(0, areaHeight - buttonHeight);
 
-    progressFill.style.width = progress + "%";
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
 
-    // Restart the message animation.
-    jokeText.classList.remove("joke-change");
-
-    void jokeText.offsetWidth;
-
-    jokeText.classList.add("joke-change");
-
+    noButton.style.position = "absolute";
+    noButton.style.left = randomX + "px";
+    noButton.style.top = randomY + "px";
 }
 
+noButton.addEventListener("pointerenter", moveNoButton);
 
-/* =========================================
-   8. NEXT SURPRISE BUTTON
-========================================= */
-
-nextJoke.addEventListener("click", function() {
-
-    // Move to the next joke.
-    currentJoke++;
-
-    // Check whether all jokes are finished.
-    if (currentJoke >= jokes.length) {
-
-        showPage(transitionPage);
-
-        return;
-    }
-
-    // Display the next joke.
-    showJoke();
-
+noButton.addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+    moveNoButton();
 });
 
-
-/* =========================================
-   9. OPEN THE FINAL PAGE
-========================================= */
-
-finalPageButton.addEventListener("click", function() {
-
-    showPage(finalPage);
-
+noButton.addEventListener("click", (event) => {
+    event.preventDefault();
+    moveNoButton();
 });
 
-
-/* =========================================
-   10. EXAM REPLY INTERACTION
-========================================= */
-
-replyButton.addEventListener("click", function() {
-
-    // Show the reply section.
-    replyArea.classList.remove("hidden");
-
-    // Hide the original button.
-    replyButton.classList.add("hidden");
-
-    // Bring the reply box into view.
-    replyArea.scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-    });
-
-    // Focus on the text area.
-    examReply.focus();
-
-});
-
-
-/* =========================================
-   11. COPY EXAM REPLY
-========================================= */
-
-copyReply.addEventListener("click", async function() {
-
-    const reply = examReply.value.trim();
-
-    // Check whether she has written anything.
-    if (reply === "") {
-
-        copyStatus.textContent =
-            "Meow, write something first! 🥺";
-
-        return;
-    }
-
-    try {
-
-        // Copy the written reply.
-        await navigator.clipboard.writeText(reply);
-
-        copyStatus.textContent =
-            "Copied! Now send it to me! 💗";
-
-    } catch (error) {
-
-        // Fallback for browsers without clipboard access.
-        examReply.select();
-
-        const copied = document.execCommand("copy");
-
-        if (copied) {
-
-            copyStatus.textContent =
-                "Copied! Now send it to me! 💗";
-
-        } else {
-
-            copyStatus.textContent =
-                "Please select and copy your message manually. ❤️";
-
-        }
-
-    }
-
+// Final button
+document.getElementById("goingButton").addEventListener("click", () => {
+    document.getElementById("lastMessage").style.display = "block";
 });
